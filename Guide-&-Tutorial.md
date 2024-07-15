@@ -24,7 +24,7 @@ clarification into how the results were achieved.
 
 Documentation and diagrams fulfill important roles as satellite
 photographs, but given must of us are employed as architects and 
-engineers and not Cold Ware spies, we need something more tanglible
+engineers and not Cold War spies, we need something more tanglible
 such as a scale model to ignite our reason.
 
 # A Motivating Example
