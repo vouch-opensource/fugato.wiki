@@ -63,10 +63,10 @@ of requirements:
     are in
 12. Any user in possession of the key can lock a closed door
 
-While this may seem like a lof requirement we'll see how to encode
-this in little over a hundred lines, and then see how can generate
-as manuy valid sequences of steps for the model as well. Finally we
-can apply this tool to a faux legacy system and the model can give as 
+While this may seem like a lot requirements, we'll see how to encode
+this in a little over a hundred lines, and then see how we can generate
+as many valid sequences of steps for the model as we like. Finally we
+can apply this tool to a faux legacy system and the model can give ys
 minimal sequence for which some requirement is violated.
 
 ## Defining an initial state
