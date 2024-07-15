@@ -42,7 +42,7 @@ start here.
 
 Imagine we have a long lived production system and that we would
 like to gain some reasoning power over this system. From this vantage
-point details like programming languaged, database technology,
+point details like programming language, database technology,
 user interace matter very little. We simply want to document
 how we believe a portion of the system works.
 
