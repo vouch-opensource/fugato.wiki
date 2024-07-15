@@ -56,12 +56,12 @@ of requirements:
 5. The door may be open, closed, or locked
 6. Either user can take the key if they are in the room where it lies
 7. Once the key is taken by a user it cannot be taken by the other user
-8. A user in possession of the key drop the key
+8. A user in possession of the keym may drop the key
 9. A user in possession of the key can unlock the door
 10. Any user can open an unlocked door regardless of the room they are in
 11. Any user can close an open door regardless of the room they
     are in
-12. Any user in possession of they can lock a closed door
+12. Any user in possession of the key can lock a closed door
 
 While this may seem like a lof requirement we'll see how to encode
 this in little over a hundred lines, and then see how can generate
