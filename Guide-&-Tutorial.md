@@ -138,7 +138,7 @@ This is the job of `:run?`. This function will take the current value
 of the state and examine it and either return true or false. In
 this case a user can take the key only if they are both in the same room.
 
-We will take about `:args` last, it involve
+We will talk about `:args` last, it involves
 `clojure.test.check.generators` which are scarier than they sound.
 
 So let's move on to `:next-state`. This function take the current
