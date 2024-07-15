@@ -38,7 +38,7 @@ users. A user may take various actions but often those actions
 are limited or expanded based on previous actions taken. So we will
 start here.
 
-## Defining a Model
+## Thinking about models
 
 Imagine we have a long lived production system and that we would
 like to gain some reasoning power over this system. From this vantage
@@ -62,3 +62,100 @@ of requirements:
 11. Any user can close an open door regardless of the room they
     are in
 12. Any user in possession of they can lock a closed door
+
+While this may seem like a lof requirement we'll see how to encode
+this in little over a hundred lines, and then see how can generate
+as manuy valid sequences of steps for the model as well. Finally we
+can apply this tool to a faux legacy system and the model can give as 
+minimal sequence for which some requirement is violated.
+
+## Defining an initial state
+
+Since we are in a purely symbolic realm we can define the state
+in as straightforward manner as possible. The point is to capture our 
+understanding of the system, implementation details are beside the
+point - a proper tool for thinking.
+
+Here is one possible representation:
+
+```clojure
+(def init-state
+  {:user-a  #{}
+   :user-b  #{}
+   :door    :locked
+   :room-1  #{:key :user-a :user-b}
+   :room-2  #{}})
+```
+
+This emphasizes examinability - who has the key, what room are
+the users in, and what is the door state.
+
+## Defining the model
+
+This is our model. These are possible events that can occur and 
+it's extremely easy map this back to our expecadtions about a working 
+system. We not going to examine all of the command specs, just a few to
+get a feel for the practice of writing models:
+
+```clojure
+(def model
+  {:open      open-spec
+   :close     close-spec
+   :lock      lock-spec
+   :unlock    unlock-spec
+   :take-key  take-key-spec
+   :drop-key  drop-key-spec
+   :move      move-spec})
+
+````
+
+## Defining a command spec
+
+Given the above initial state, it should be clear only one action is
+possible - someone has to take the key. So let's start with
+`take-key-spec`:
+
+```clojure
+(def take-key-spec
+  {:run?       user-and-key-in-same-room?
+   :args       (fn [state]
+                 (gen/tuple
+                   (gen/elements
+                     (disj (get state (room-with-key state)) :key))))
+   :next-state (fn [state {:keys [args]}]
+                 (let [user (first args)]
+                   (-> state
+                     (update user conj :key)
+                     (update (user->room state user) disj :key))))
+   :valid?     (fn [state {[user] :args}]
+                 (= (user->room state user)
+                    (room-with-key state)))})
+
+```
+
+The first question to ask is whether a command is available to chosen.
+This is the job of `:run?`. This function will take the current value
+of the state and examine it and either return true or false. In
+this case a user can take the key only if they are both in the same room.
+
+We will take about `:args` last, it involve
+`clojure.test.check.generators` which are scarier than they sound.
+
+So let's move on to `:next-state`. This function take the current
+state and the command that was *generated* along with the realized
+`:args`. This is the information we need to update the state. In this
+case we move the key to the user and remove the key from the room.
+
+`:valid?` at first glance might seem strange. But need only realize
+that during shrinking (when we are searching for a minimal case), 
+commands before us might get dropped. If for example the other user had
+just dropped the key but command gets dropped, then we can no longer
+pick it up. So this function take state and the commannd and
+determines whether during shrinking we are *still valid*.
+
+Finally `:args`. We need to use use `clojure.test.check.generators`
+to create arguments. If we much choose between a few options we
+use `gen/elements`. We wrap this in `gen/tuple` because that's
+natural - arguments are sequential. Later this will be convenient.
+
+That's it! Let's look at `drop-key-spec` next.
