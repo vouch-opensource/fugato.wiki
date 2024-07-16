@@ -144,11 +144,11 @@ possible - someone has to take the key. So let's start with
 The first question to ask is whether a command is available to be chosen.
 This is the job of `:run?`. This function will take the current value
 of the state and examine it and either return `true `or `false`. This
-command run run if the user in the same room and the key is on the
+command can run if the user in the same room where the key is on the
 floor.
 
 We will talk about `:args` last, it involves
-`clojure.test.check.generators` which are much scarier than they sound.
+`clojure.test.check.generators` which are much less scary than they sound.
 
 So let's move on to `:next-state`. This function take the current
 state and the command that was *generated* along with the *generated*
