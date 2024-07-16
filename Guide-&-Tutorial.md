@@ -18,7 +18,7 @@ it's probably a good idea to think about what we want before we go
 asking for trouble. Yet, as software systems grow in complexity and
 age inexorably into some high level enemy in Elden Ring, what value do
 unit tests give us in following the larger plot? Picking any old
-random unit test does not give us fractal view, rather only the end
+random unit test does not offer a fractal view, rather only the end
 state of some Game of Life. Like a monthly receipt of JS Bach's
 expenses, it gives a sense how the person lived, but not much
 clarification into how the results were achieved.
