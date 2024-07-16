@@ -155,21 +155,21 @@ state and the command that was *generated* along with the *generated*
 `:args`. This is the information we need to update the state. In this
 case we move the key to the chosen user and remove the key from the room.
 
-`:valid?` at first glance might seem strange. If we use a sequence in
-a test, we may fail a assertion. In that case shrinking
+`:valid?` at first glance might seem strange. If we use a command
+sequence in a test, we may fail a assertion. In that case shrinking
 begins. Shrinking is just a funny way to talking about automatically
-searching for a minimal case. It's much easier to understand the
-2-3 or three commands required for a minimal failure rather than the
-original 30 that triggered it.
+searching for a minimal case. It's much easier to understand the two
+or three commands required for a failure rather than the
+original thirty that triggered it.
 
 It may seem seem that the search for a minimal command might take a
 long time, but recall that many later commands rely on previous
-commands in order to have be chose. 
+commands in order to be chosen. 
 
 Imagine User A dropped the key at some point but during shrinking this
-command gets dropped. Then User B can no longer pick it up. Oh, and
-User can no longer unlock the door. All these invalidated commands get
-pruned accelerating the shrinking process.
+command gets discarded. Then User B can no longer pick it up. Oh, and
+User B can no longer unlock the door. All these invalidated commands get
+pruned, accelerating the shrinking process.
 
 ### Generating `:args`
 
