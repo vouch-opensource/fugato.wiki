@@ -6,10 +6,10 @@ code. Some programming languages have types to add a bit of
 "crispness" (thanks Simon-Peyton Jones) to the translation. While a
 variety of interesting properties can captured in types, often types
 are used in a provincial manner - they provide confidence to the
-programmer but the value to other stakeholders remains difficult to
-prove. Dynamic languages like Clojure may offer a different approach
-in the form of tools like `clojure.spec`, but somehow an artisanal
-odor persists.
+programmer but the value to other stakeholders remains curiously
+difficult to prove. Dynamic languages like Clojure may offer a
+different approach in the form of tools like `clojure.spec`, but
+somehow an artisanal odor persists.
 
 Irrespective of their professed beliefs in typing disciplines, a good
 number of programmers embrace some form of unit testing. The dogmatic
