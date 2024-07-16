@@ -59,12 +59,12 @@ of requirements:
 5. The door may be open, closed, or locked
 6. Either user can take the key if they are in the room where it lies
 7. Once the key is taken by a user it cannot be taken by the other user
-8. A user in possession of the keym may drop the key
+8. A user in possession of the key may drop the key
 9. A user in possession of the key can unlock the door
-10. Any user can open an unlocked door regardless of the room they are in
-11. Any user can close an open door regardless of the room they
+10. Any user can open the unlocked door regardless of the room they are in
+11. Any user can close the open door regardless of the room they
     are in
-12. Any user in possession of the key can lock a closed door
+12. Any user in possession of the key can lock the closed door
 
 While this may seem like a fair number of requirements, we'll see how
 to encode this in a little over a hundred lines, and then see how we
@@ -102,14 +102,13 @@ map are just keywords of the command names, so pick sensible names!
 
 ```clojure
 (def model
-  {:open      open-spec
-   :close     close-spec
-   :lock      lock-spec
-   :unlock    unlock-spec
-   :take-key  take-key-spec
-   :drop-key  drop-key-spec
-   :move      move-spec})
-
+  {:open-door   open-spec
+   :close-door  close-spec
+   :lock-door   lock-spec
+   :unlock-door unlock-spec
+   :take-key    take-key-spec
+   :drop-key    drop-key-spec
+   :move        move-spec})
 ```
 
 We are not going to examine all of the command specs, just a few to get a
