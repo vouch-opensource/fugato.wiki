@@ -26,7 +26,7 @@ clarification into how the results were achieved.
 Documentation and diagrams fulfill important roles as satellite
 photographs, but given must of us are employed as architects and
 engineers and not Cold War spies, we need something a bit more
-tangible.. 
+tangible.
 
 # A Motivating Example
 
@@ -38,7 +38,7 @@ A great many of us are building stateful systems designed around
 largley uncoordinated users. A user may take various actions but often
 those actions are limited or expanded based on previous actions
 taken. This might seem like an ambitious place to start, but if we
-focus on the fact that we intentionally constructing a toy, we can be
+focus on the fact that we are intentionally constructing a toy, we can be
 productive in short order.
 
 ## Thinking about models
@@ -184,7 +184,7 @@ sequential, and later this will be convenient.
 We don't need it in this particular example but in some cases you will
 need `gen/bind`. This covers the case where say some User A has abilities
 that other users do not. That is, the arguments for the command depend
-on each other, they cannot be made indepedently. More about that in a
+on each other, they cannot be made independently. More about that in a
 bit.
 
 Again you only need to understand generators when dealing with `:args`
@@ -211,7 +211,7 @@ Let's look at `drop-key-spec` next.
 
 Take a moment to read this on your since we already went over the
 details of `take-key-spec`. Note `gen/return` is used if there is only
-a single value to choose from. In this case only one person can be in
+a single value to choose from. In this case, only one person can be in
 posession of the key, so `gen/return` is exactly what we need. The
 rest of the commands look the same, we'll look at one more spec to
 understand `gen/bind`.
@@ -244,7 +244,7 @@ Here is `move-spec`:
 ```
 
 We specify `:freq` 2 to make room moves a little more likely to be
-chosen when possible. Everything but `:args` should be self explanation
+chosen when possible. Everything but `:args` should be self explanatory
 now. In truth, move does not really need to specify the room since there
 are only two possiblities, but it makes the generated command
 sequences much easier to read and motivates using `gen/bind`.
@@ -261,7 +261,7 @@ Now let's generate some commands:
 (last (gen/sample (fugato/commands model init-state 5 10) 10))
 ```
 
-We pass a model, and initial state, we would like a minimum of 5
+We pass a model, an initial state, we would like a minimum of 5
 commands and a maximum of 10, and we request ten samples and check
  the last one. The output might look something like this:
  
@@ -329,3 +329,60 @@ the test will then output:
  :pass? false, 
  :test-var "model-eq-reality"}
 ```
+
+Ok now imagine that we messed up a user privileges. In this case we wrote
+code to only allow `:user-a` to move between rooms.
+
+```clojure
+{:shrunk
+ {:total-nodes-visited 10,
+  :depth 3,
+  :pass? false,
+  :result false,
+  :result-data nil,
+  :time-shrinking-ms 45,
+  :smallest
+  [[{:command :take-key, :args [:user-a]}
+    {:command :unlock-door, :args [:user-a]}
+    {:command :open-door, :args [:user-b]}
+    {:command :move, :args [:user-b :room-1]}]]},
+ :failed-after-ms 90,
+ :num-tests 5,
+ :seed 1721578242532,
+ :fail
+ [({:command :take-key, :args [:user-a]}
+   {:command :unlock-door, :args [:user-a]}
+   {:command :open-door, :args [:user-a]}
+   {:command :move, :args [:user-a :room-2]}
+   {:command :move, :args [:user-b :room-1]}
+   {:command :move, :args [:user-b :room-2]}
+   {:command :close-door, :args [:user-a]}
+   {:command :drop-key, :args [:user-a]}
+   {:command :take-key, :args [:user-b]}
+   {:command :open-door, :args [:user-b]}
+   {:command :drop-key, :args [:user-b]}
+   {:command :move, :args [:user-b :room-1]}
+   {:command :take-key, :args [:user-a]})],
+ :result false,
+ :result-data nil,
+ :failing-size 4,
+ :pass? false,
+ :test-var "model-eq-reality"}
+```
+
+Even though the failing sequence is 13 steps long, we can shrink to the 
+basic 4 steps. All of this possible just make the most naive assertion possible -
+that our modeled state matches the state of the code running under test.
+
+# No Silver Bullet
+
+As powerful as this seems there are tradeoffs. You must be confident that your
+model itself is correct, for trivial programs it's hard to justify doing
+the work twice. However a significant portion of software development is
+software maintenance. As time passes it becomes more and more challenging
+to keep all the details at hand. fugato provides a nimble way to think
+about a software system at higher level and execute that understanding
+without getting bogged down in the details.
+
+We've had have a fair amount of success in using it to reason about global properties
+of a production system. Hopefully you can too!
