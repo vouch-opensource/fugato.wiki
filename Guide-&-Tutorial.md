@@ -154,7 +154,7 @@ floor.
 We will talk about `:args` last, it involves
 `clojure.test.check.generators` which are much less scary than they sound.
 
-So let's move on to `:next-state`. This function take the current
+So let's move on to `:next-state`. This function takes the current
 state and the command that was *generated* along with the *generated*
 `:args`. This is the information we need to update the state. In this
 case we move the key to the chosen user and remove the key from the room.
