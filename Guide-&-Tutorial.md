@@ -294,7 +294,7 @@ takes a generator and we make an assertion. We specify that we want at least
 10 commands and we don't want to shrink beyond a single command. How `run` works
 isn't all that important, you can choose to implement this
 in whatever way you see fit. You run the commands against your
-actually code base and you return a simplified state of the system
+code base and you return a simplified state of the system
 that matches the structure of the "toy" modeled state.
 
 fugato conveniently provides the `:before` and `:after` model state 
