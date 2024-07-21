@@ -41,6 +41,10 @@ taken. This might seem like an ambitious place to start, but if we
 focus on the fact that we are intentionally constructing a toy, we can be
 productive in short order.
 
+Finally, it might appears that property based testing would require some careful
+thought about properties, but in practice we don't really need much more than
+equality to get great results.
+
 ## Thinking about models
 
 Imagine we have a long-lived production system and that we would
@@ -370,12 +374,55 @@ code to only allow `:user-a` to move between rooms.
  :test-var "model-eq-reality"}
 ```
 
-Even though the failing sequence is 13 steps long, we can shrink to the 
+Even though the failing sequence is 13 steps long, we can shrink to the
 basic 4 steps. All of this is possible just by making the most elementary assertion -
 that our modeled state matches the state of the code running under test.
 
 This kind of equality check is a great additional safety net when evolving
 an existing code base.
+
+While it's great to get such a concise report it might not be obvious at first 
+what went wrong? How we go about debugging this?
+
+Let's imagine our initial state looks like the following:
+
+```clojure
+(def init-state
+  {:user-a #{}
+   :user-b #{}
+   :door   :locked ;; #{:locked :closed :open}
+   :room-1 #{:user-a :key}
+   :room-2 #{:user-b}})
+```
+
+We can easily write a quick snippet using the `:smallest` case from the report:
+
+```clojure
+(require '[clojure.data :refer [diff]])
+
+(let [xs [{:command :take-key, :args [:user-a]}
+          {:command :unlock-door, :args [:user-a]}
+          {:command :open-door, :args [:user-b]}
+          {:command :move, :args [:user-b :room-1]}]]
+  (clojure.data/diff
+    (fugato/execute model world xs) ;; A 
+    (run world xs))) ;; B
+```
+
+This will output:
+
+```clojure
+({:room-2 nil,         ;; only in A
+  :room-1 #{:user-b}}
+ {:room-2 #{:user-b}}  ;; only in B
+ {:room-1 #{:user-a}, 
+  :door :open, 
+  :user-b #{}, 
+  :user-a #{:key}})
+```
+
+Here we see clearly that our model expects `:user-b` to be in `:room-1`. But
+out actual code has `:user-b` still in `:room-2` even after a `:move` was issued.
 
 # No Silver Bullet
 
