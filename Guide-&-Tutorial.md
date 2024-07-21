@@ -148,7 +148,7 @@ possible - someone has to take the key. So let's start with
 The first question to ask is whether a command is available to be chosen.
 This is the job of `:run?`. This function will take the current value
 of the state and examine it and either return `true `or `false`. This
-command can run if the user in the same room where the key is on the
+command can run if there is some user in the same room where the key is on the
 floor.
 
 We will talk about `:args` last, it involves
