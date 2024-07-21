@@ -102,7 +102,7 @@ The next step is to define the model.
 ## Defining the model
 
 A model is just a Clojure map of Clojure functions. The keys of the
-map are just keywords of the command names, so pick sensible names!
+map are just keywords of the command names, so pick sensible names:
 
 ```clojure
 (def model
