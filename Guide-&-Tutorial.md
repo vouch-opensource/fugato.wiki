@@ -334,7 +334,7 @@ the test will then output:
  :test-var "model-eq-reality"}
 ```
 
-Ok now imagine that we messed up a user privileges. In this case we wrote
+Ok now imagine we messed up a user privileges. In this case we wrote
 code to only allow `:user-a` to move between rooms.
 
 ```clojure
