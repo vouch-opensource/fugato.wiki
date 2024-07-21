@@ -418,7 +418,7 @@ This will output:
 ```
 
 Here we see clearly that our model expects `:user-b` to be in `:room-1`. But
-out actual code has `:user-b` still in `:room-2` even after a `:move` was issued.
+our actual code has `:user-b` still in `:room-2` even after a `:move` was issued.
 
 # No Silver Bullet
 
@@ -427,7 +427,7 @@ model itself is correct, and for trivial programs it's hard to justify doing
 the work twice. However, a significant portion of software development is
 software maintenance. As time passes, it becomes more and more challenging
 to keep all the details at hand, or that some seemingly innocuous change won't have
-ripple effects even when you appear to have decent coverage. 
+ripple effects even when you appear to have decent test coverage. 
 
 fugato provides a nimble way to think about a software system at a higher level
 and execute that understanding without getting bogged down in the details.
