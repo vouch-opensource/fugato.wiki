@@ -371,7 +371,7 @@ code to only allow `:user-a` to move between rooms.
 ```
 
 Even though the failing sequence is 13 steps long, we can shrink to the 
-basic 4 steps. All of this possible just by making the most elementary assertion -
+basic 4 steps. All of this is possible just by making the most elementary assertion -
 that our modeled state matches the state of the code running under test.
 
 This kind of equality check is a great additional safety net when evolving
