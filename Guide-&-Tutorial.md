@@ -159,16 +159,13 @@ state and the command that was *generated* along with the *generated*
 `:args`. This is the information we need to update the state. In this
 case we move the key to the chosen user and remove the key from the room.
 
-`:valid?` at first glance might seem strange. If we use a command
-sequence in a test, we may fail a assertion. In that case shrinking
-begins. Shrinking is just a funny way to talking about automatically
-searching for a minimal case. It's much easier to understand the two
-or three commands required for a failure rather than the
-original thirty that triggered it.
-
-It may seem seem that the search for a minimal command might take a
-long time, but recall that many later commands rely on previous
-commands in order to be chosen. 
+`:valid?` at first glance might seem strange. If we use a command sequence in a
+test, we may fail a assertion. In that case shrinking begins. Shrinking is just
+a funny way to talking about automatically searching for a minimal case. It's
+much easier to understand the two or three commands required for a failure
+rather than the original thirty that triggered it. It may seem seem that the
+search for a minimal command might take a long time, but recall that many later
+commands rely on previous commands in order to be chosen.
 
 Imagine User A dropped the key at some point but during shrinking this
 command gets discarded. Then User B can no longer pick it up. Oh, and
@@ -426,15 +423,14 @@ out actual code has `:user-b` still in `:room-2` even after a `:move` was issued
 # No Silver Bullet
 
 As powerful as this seems there are tradeoffs. You must be confident that your
-model itself is correct, for trivial programs it's hard to justify doing
-the work twice. However a significant portion of software development is
-software maintenance. As time passes it becomes more and more challenging
-to keep all the details at hand or that some seemingly innocuous change won't have
+model itself is correct, and for trivial programs it's hard to justify doing
+the work twice. However, a significant portion of software development is
+software maintenance. As time passes, it becomes more and more challenging
+to keep all the details at hand, or that some seemingly innocuous change won't have
 ripple effects even when you appear to have decent coverage. 
 
-fugato provides a nimble way to think
-about a software system at higher level and execute that understanding
-without getting bogged down in the details.
+fugato provides a nimble way to think about a software system at a higher level
+and execute that understanding without getting bogged down in the details.
 
 We've had have a fair amount of success in using it to reason about global properties
 of our production systems. Hopefully you can too!
