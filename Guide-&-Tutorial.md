@@ -277,25 +277,27 @@ It feels a bit magical!
 
 ## Testing it against real world code
 
-We're going to write the simple property based test that can still 
-deliver a lot of power:
+We're going to write the simplest possible property check - equality:
 
 ```clojure
 (defspec model-eq-reality 10
-  (prop/for-all [commands (fugato/commands model world 1 20)]
+  (prop/for-all [commands (fugato/commands model world 10 1)]
     (= (run world commands) (-> commands last meta :after))))
 ```
 
 We use `defspec` to define a property based test. `prop/for-all`
-takes a generator and we make an assertion. How `run` works
+takes a generator and we make an assertion. We specify that we want at least
+10 commands and we don't want to shrink beyond as single command. How `run` works
 isn't all that important, you can choose to implement this
 in whatever way you see fit. You run the commands against your
 actually code base and you return a simplified state of the system
-that matches the structure of the "toy" state.
+that matches the structure of the "toy" modeled state.
 
 fugato conveniently provides the `:before` and `:after` model state 
-on each command as Clojure metadata. So we can just check for
-equality.
+on each command as Clojure metadata. This makes the equality check really easy
+to do.
+
+## Shrinking in Action
 
 What happens if we introduce a bug into our production code?
 
@@ -371,6 +373,9 @@ code to only allow `:user-a` to move between rooms.
 Even though the failing sequence is 13 steps long, we can shrink to the 
 basic 4 steps. All of this possible just make the most naive assertion possible -
 that our modeled state matches the state of the code running under test.
+
+This kind of equality check is a great additional safety net when evolving
+and existing code base.
 
 # No Silver Bullet
 
