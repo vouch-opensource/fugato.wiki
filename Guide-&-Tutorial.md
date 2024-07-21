@@ -41,9 +41,9 @@ taken. This might seem like an ambitious place to start, but if we
 focus on the fact that we are intentionally constructing a toy, we can be
 productive in short order.
 
-Finally, it might appears that property based testing would require some careful
-thought about properties, but in practice we don't really need much more than
-equality to get great results.
+Finally, it might appear that property based testing would require some careful
+thought about specific properties one might want to verify, but in practice we
+don't really need much more than equality to get great results.
 
 ## Thinking about models
 
