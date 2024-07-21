@@ -376,13 +376,12 @@ code to only allow `:user-a` to move between rooms.
 
 Even though the failing sequence is 13 steps long, we can shrink to the
 basic 4 steps. All of this is possible just by making the most elementary assertion -
-that our modeled state matches the state of the code running under test.
+that our modeled state matches the state of the code running under test. While
+evolving a code base, this kind of safety delivers outsized value along with
+traditional unit tests.
 
-This kind of equality check is a great additional safety net when evolving
-an existing code base.
-
-While it's great to get such a concise report it might not be obvious at first 
-what went wrong? How we go about debugging this?
+Ok, great! But ... it's not that obvious what went wrong here from the sequence
+alone. How do we go about debugging this?
 
 Let's imagine our initial state looks like the following:
 
@@ -390,7 +389,7 @@ Let's imagine our initial state looks like the following:
 (def init-state
   {:user-a #{}
    :user-b #{}
-   :door   :locked ;; #{:locked :closed :open}
+   :door   :locked
    :room-1 #{:user-a :key}
    :room-2 #{:user-b}})
 ```
@@ -405,7 +404,7 @@ We can easily write a quick snippet using the `:smallest` case from the report:
           {:command :open-door, :args [:user-b]}
           {:command :move, :args [:user-b :room-1]}]]
   (clojure.data/diff
-    (fugato/execute model world xs) ;; A 
+    (fugato/execute model init-state xs) ;; A 
     (run world xs))) ;; B
 ```
 
