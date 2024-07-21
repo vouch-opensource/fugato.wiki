@@ -287,7 +287,7 @@ We're going to write the simplest possible property check - equality:
 
 We use `defspec` to define a property based test. `prop/for-all`
 takes a generator and we make an assertion. We specify that we want at least
-10 commands and we don't want to shrink beyond as single command. How `run` works
+10 commands and we don't want to shrink beyond a single command. How `run` works
 isn't all that important, you can choose to implement this
 in whatever way you see fit. You run the commands against your
 actually code base and you return a simplified state of the system
