@@ -261,9 +261,7 @@ Now let's generate some commands:
 (gen/generate (fugato/commands model init-state))
 ```
 
-We pass a model, an initial state, we would like a minimum of 5
-commands and a maximum of 10, and we request ten samples and check
- the last one. The output might look something like this:
+We pass a model, an initial state and the output might look something like this:
  
  ```clojure
  ({:command :take-key, :args [:user-b]}
