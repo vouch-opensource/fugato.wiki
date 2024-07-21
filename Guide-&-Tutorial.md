@@ -257,7 +257,8 @@ to add three rooms, where in some cases a user can have *two* choices.
 Now let's generate some commands:
 
 ```clojure
-(last (gen/sample (fugato/commands model init-state 5 10) 10))
+(require '[clojure.test.check.generators :as gen])
+(gen/generate (fugato/commands model init-state))
 ```
 
 We pass a model, an initial state, we would like a minimum of 5
