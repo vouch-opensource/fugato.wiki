@@ -35,7 +35,7 @@ an initial motivating example. Unfortunately this is akin teaching
 folks to write via the poems of Emily Dickinson.
 
 A great many of us are building stateful systems designed around
-largley uncoordinated users. A user may take various actions but often
+largely uncoordinated users. A user may take various actions but often
 those actions are limited or expanded based on previous actions
 taken. This might seem like an ambitious place to start, but if we
 focus on the fact that we are intentionally constructing a toy, we can be
@@ -43,10 +43,10 @@ productive in short order.
 
 ## Thinking about models
 
-Imagine we have a long lived production system and that we would
+Imagine we have a long-lived production system and that we would
 like to gain some reasoning power over this system. From this vantage
-point details like programming language, database technology,
-user interace matter very little. We simply want to document
+point, details like programming language, database technology,
+user interface matter very little. We simply want to model
 how we believe a portion of the system works.
 
 To keep the tutorial short let's imagine the following set
@@ -90,14 +90,14 @@ Here is a very naively designed state:
    :room-2  #{}})
 ```
 
-This emphasizes examinability above other concerns - it's easy to see
-who has the key, what room are the users in, and the door state.
+This emphasizes legibility above other concerns - it's easy to see
+who has the key, what room the users are in, and the door state.
 
 The next step is to define the model.
 
 ## Defining the model
 
-A model is just a Clojure map of Clojure functtions. The keys of the
+A model is just a Clojure map of Clojure functions. The keys of the
 map are just keywords of the command names, so pick sensible names!
 
 ```clojure
@@ -209,8 +209,7 @@ Let's look at `drop-key-spec` next.
                  (= user (user-with-key state)))})
 ```
 
-Take a moment to read this on your since we already went over the
-details of `take-key-spec`. Note `gen/return` is used if there is only
+Take a moment to read this. Note `gen/return` is used if there is only
 a single value to choose from. In this case, only one person can be in
 posession of the key, so `gen/return` is exactly what we need. The
 rest of the commands look the same, we'll look at one more spec to
