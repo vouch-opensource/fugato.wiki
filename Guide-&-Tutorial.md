@@ -161,7 +161,7 @@ case we move the key to the chosen user and remove the key from the room.
 
 `:valid?` at first glance might seem strange. If we use a command sequence in a
 test, we may fail a assertion. In that case shrinking begins. Shrinking is just
-a funny way to talking about automatically searching for a minimal case. It's
+a funny way to describe automatically searching for a minimal case. It's
 much easier to understand the two or three commands required for a failure
 rather than the original thirty that triggered it. It may seem seem that the
 search for a minimal command might take a long time, but recall that many later
